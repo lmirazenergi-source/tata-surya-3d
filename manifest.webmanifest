@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Tata Surya 3D",
+  "short_name": "Tata Surya",
+  "description": "Jelajahi tata surya dalam 3D: putar, perbesar, dan dekati setiap planet.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -2,12 +2,20 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tata surya 3D</title>
 <meta name="claude:search" content="Model tata surya 3D interaktif berbahasa Indonesia: Matahari, delapan planet, Bulan, cincin Saturnus dan sabuk asteroid di latar langit malam berbintang. Putar dan perbesar pandangan, pilih planet untuk mendekat dan membaca faktanya, atur kecepatan waktu dan tanggal. Solar system simulator, orrery, planetarium.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<meta name="description" content="Jelajahi tata surya dalam 3D: putar, perbesar, dan dekati setiap planet.">
+<meta name="theme-color" content="#07060d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tata Surya">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
-:root{color-scheme:dark;--bg:#07060d;--ink:#f4f1ec;--dim:#b3adba;--line:#ffffff2b;--panel:#15121fe8}
+@font-face{font-family:Jost;src:url(vendor/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);color-scheme:dark;--bg:#07060d;--ink:#f4f1ec;--dim:#b3adba;--line:#ffffff2b;--panel:#15121fe8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Jost,Futura,"Century Gothic",sans-serif;overflow:hidden}
@@ -19,7 +27,7 @@ button:hover{background:#ffffff1f}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 
-header{position:fixed;top:20px;left:24px;pointer-events:none}
+header{position:fixed;top:calc(20px + var(--t));left:calc(24px + var(--l));pointer-events:none}
 h1{margin:0;font-size:36px;line-height:1.05;font-weight:500}
 header p{margin:6px 0 0;color:var(--dim)}
 #date{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -27,7 +35,7 @@ header p{margin:6px 0 0;color:var(--dim)}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #labels span{position:absolute;left:0;top:0;font-size:15px;line-height:20px;white-space:nowrap;text-shadow:0 0 6px #000,0 0 2px #000}
 
-footer{position:fixed;left:0;right:0;bottom:0;padding:0 24px 14px;display:grid;gap:4px;background:linear-gradient(#07060d00,#07060dd9 45%);pointer-events:none}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 calc(24px + var(--r)) calc(14px + var(--b)) calc(24px + var(--l));display:grid;gap:4px;background:linear-gradient(#07060d00,#07060dd9 45%);pointer-events:none}
 footer>*{pointer-events:auto}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding:4px}
 nav button{flex:none;display:flex;align-items:center;gap:8px;padding:0 13px 0 11px}
@@ -35,6 +43,7 @@ nav i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 nav button[aria-pressed=true]{background:var(--ink);color:#14111c}
 .time{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 .time>button{margin-left:-14px}
+#install{background:var(--ink);color:#14111c;margin-left:0}
 #play{width:104px;text-align:left}
 #play svg{width:16px;height:16px;fill:currentColor;vertical-align:-2px;margin-right:8px}
 .speed{display:flex;align-items:center;gap:12px}
@@ -44,7 +53,7 @@ input[type=range]{width:170px;height:44px;margin:0;accent-color:var(--ink);curso
 .chk input{width:18px;height:18px;accent-color:var(--ink);margin:0}
 .note{margin-left:auto;color:var(--dim);font-size:14px;max-width:44ch;line-height:1.35}
 
-#info{position:fixed;right:24px;top:50%;transform:translateY(-58%);width:320px;background:var(--panel);border-radius:18px;padding:20px 22px 12px}
+#info{position:fixed;right:calc(24px + var(--r));top:50%;transform:translateY(-58%);width:320px;background:var(--panel);border-radius:18px;padding:20px 22px 12px}
 #info h2{margin:0;font-size:34px;line-height:1.05;font-weight:500;outline:0}
 #info p{margin:8px 0 14px}
 dl{margin:0}
@@ -55,10 +64,10 @@ dd{margin:0;text-align:right;font-weight:500}
 #fail{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;max-width:48ch;margin:auto}
 
 @media(max-width:760px){
-  header{top:14px;left:16px}
+  header{top:calc(14px + var(--t));left:16px}
   h1{font-size:32px}
   body.focus h1{display:none}
-  footer{padding:0 16px 8px}
+  footer{padding:0 16px calc(8px + var(--b))}
   .time{gap:0 14px}
   #play{width:44px;padding:0 14px;overflow:hidden}
   #play b{display:none}
@@ -67,8 +76,8 @@ dd{margin:0;text-align:right;font-weight:500}
   input[type=range]{flex:1;width:60px}
   #today{padding-left:14px}
   .note{margin:0 0 4px;font-size:13px;max-width:none}
-  body.focus .note,body.focus .chk,body.focus #today{display:none}
-  #info{left:12px;right:12px;top:auto;bottom:112px;transform:none;width:auto;padding:14px 16px 2px}
+  body.focus .note,body.focus .chk,body.focus #today,body.focus #install{display:none}
+  #info{left:12px;right:12px;top:auto;bottom:calc(112px + var(--b));transform:none;width:auto;padding:14px 16px 2px}
   #info h2{font-size:26px}
   #info p{margin:4px 0 8px;font-size:16px;line-height:1.35}
   dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
@@ -105,6 +114,7 @@ b{font-weight:inherit}
       <output id="rate" for="speed"></output>
     </div>
     <button id="today">Ke hari ini</button>
+    <button id="install" hidden>Pasang aplikasi</button>
     <label class="chk"><input id="orbits" type="checkbox" checked>Garis orbit</label>
     <label class="chk"><input id="names" type="checkbox" checked>Nama</label>
     <span class="note">Ukuran dan jarak dipadatkan supaya mudah dilihat. Posisi pada orbit adalah perkiraan.</span>
@@ -498,6 +508,15 @@ function start(saved) {
 }
 const boot = d => start(d || {});
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+
+// ---------- Aplikasi web: pasang dan offline ----------
+let ask = null;
+const canInstall = e => { ask = e; $('install').hidden = !e; };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); canInstall(e); });
+addEventListener('appinstalled', () => canInstall(null));
+$('install').onclick = async () => { const e = ask; if (!e) return; canInstall(null); await e.prompt(); };
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.claude)
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Mode offline tidak aktif:', e)));
 }
 </script>
 </body>

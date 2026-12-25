@@ -1,9 +1,10 @@
 {
-  "name": "three-app",
+  "name": "tata-surya-3d",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tata surya 3D interaktif dengan Three.js",
   "scripts": {
-    "vendor": "esbuild scripts/vendor-entry.js --bundle --minify --format=iife --global-name=THREE --outfile=vendor/three.js && node scripts/make-land.js"
+    "vendor": "esbuild scripts/vendor-entry.js --bundle --minify --format=iife --global-name=THREE --outfile=vendor/three.js && node scripts/make-land.js",
+    "start": "esbuild --servedir=. --serve=8000"
   },
   "keywords": [],
   "author": "",
@@ -13,8 +14,10 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
     "esbuild": "^0.28.2",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
-  }
+  },
+  "private": true
 }
